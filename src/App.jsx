@@ -28,10 +28,11 @@ function App() {
 
     function handleFruitClick(fruitType, counter) {
         if (fruits[fruitType] + counter >= 0) {
-            setFruits({
-                ...fruits,
-                [fruitType]: fruits[fruitType] + counter,
-            });
+            /*geimplementeerd: manier zodat de updates bij een verouderde state niet elkaar in de weg gaan zitten*/
+            setFruits((prevFruits) => ({
+                ...prevFruits,
+                [fruitType]: prevFruits[fruitType] + counter,
+            }));
         }
     }
 
@@ -162,15 +163,15 @@ function App() {
                                 },
                                 minLength: {
                                     value: 6,
-                                    message: "De postcode bestaat uit 4 letters en 2 cijfers.",
+                                    message: "Vul een geldige postcode in (1234 AB).",
                                 },
                                 maxLength: {
                                     value: 7,
-                                    message: "De postcode bestaat uit 4 letters en 2 cijfers."
+                                    message: "Vul een geldige postcode in (1234 AB)."
                                 },
                                 pattern: {
                                     value: /^[1-9][0-9]{3}\s?(?!SA|SD|SS)[A-Za-z]{2}$/,
-                                    message: "De postcode bestaat niet uit de combinatie van 4 letters en 2 cijfers."
+                                    message: "Vul een geldige postcode in (1234 AB)."
                                 }
                             }}
                             register={register}
